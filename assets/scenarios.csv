@@ -1,0 +1,9 @@
+scenario,side,start_vp,income_per_session,recruits,recruit_vp,teammate_tickets,training_batches,training_vp,training_tickets,new_items,item_vp,reused_items,credit_vp,worked_cost,target_vp,sessions,vp_after_purchase,assumptions
+Modify owned,A,450,200,0,0,0,1,560,0,0,0,0,0,1 x 560,560,1,90,One captured Golisopod quote
+Modify owned,B,450,200,0,0,0,1,560,1,0,0,0,0,1 batch covered by Training Ticket,0,0,450,One eligible Training Ticket used
+Recruit and prepare,A,2000,600,1,2500,0,1,560,0,1,2000,0,0,2500 + 560 + 2000,5060,6,540,Illustrative basket of separate observed prices
+Recruit and prepare,B,2000,600,1,2500,0,1,560,0,0,2000,1,0,2500 + 560,3060,2,140,Reused item assumed eligible
+Keep two builds,A,1750,600,0,0,0,4,560,0,0,0,0,0,4 x 560,2240,1,110,Illustrative four batches billed as one bundle
+Keep two builds,B,1750,600,1,2500,0,1,560,0,0,0,0,0,2500 + 560,3060,3,490,Illustrative second copy and one training batch
+Credit sensitivity,A,450,200,0,0,0,1,560,0,0,0,0,0,560,560,1,90,No applicable Training Ticket
+Credit sensitivity,B,450,200,0,0,0,1,560,0,0,0,0,150,560 minus 150,410,0,40,Hypothetical one-time credit and no applicable ticket

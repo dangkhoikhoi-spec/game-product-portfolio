@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon Champions Economy Lab | Nguyen Dang Khoi</title>
+<meta name="description" content="Compare the VP needed to retrain, recruit, reuse equipment and test a hypothetical training credit.">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/economy.js"></script><script defer src="assets/simulator.js"></script>
+</head>
+<body class="simulator-page">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="wordmark" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Nguyen Dang Khoi</a>
+<nav aria-label="Primary"><a href="index.html">Work</a><a href="teardown.html">Pokémon study</a><a href="simulator.html" aria-current="page">Economy Lab</a><a href="concept.html">RIFTKEEPER</a></nav></div></header>
+<main id="content" class="wrap">
+<header class="hero"><p class="eyebrow">Pokémon Champions</p><h1>Economy Lab</h1><p class="lead">Change the price of an edit and see when a second build makes sense. Then compare two routes at the same starting wallet.</p><div class="actions"><a href="teardown.html#observations">Build, Battle, Adapt: the player decision ↗</a><a href="assets/scenarios.csv" download>Download scenario table ↓</a></div></header>
+<nav class="toc" aria-label="Economy Lab contents"><a href="#decision">Break-even</a><a href="#presets">VP scenarios</a><a href="#model-heading">Method</a></nav>
+<section id="decision" class="section"><h2>When does a second copy cost less?</h2>
+<div class="decision-stage">
+<form id="decision-form"><div class="inputs">
+<label>VP per retraining batch<input id="decision-batch" type="number" min="0" max="1000000" value="560" step="1" required></label>
+<label>VP to recruit the second copy<input id="decision-recruit" type="number" min="0" max="1000000" value="2500" step="1" required></label>
+<label>VP to train the second copy<input id="decision-prep" type="number" min="0" max="1000000" value="560" step="1" required></label>
+<label>Number of repeat edits<input id="decision-edits" type="number" min="0" max="100" value="5" step="1" required></label></div>
+<details><summary>Include tickets and new equipment</summary><div class="inputs"><label>Tickets covering repeat edits<input id="decision-tickets" type="number" min="0" max="100" value="0" step="1" required></label>
+<label>Extra VP for non-reusable equipment<input id="decision-gear" type="number" min="0" max="1000000" value="0" step="1" required></label></div><p class="note">For a ticket covering the second copy’s recruit or training, enter zero for the corresponding price. List only equipment bought for the second copy.</p></details>
+<p class="note">Starting quotes come from PC-01, PC-02 and PC-05. Repeating an identical price and already having room for a second copy are modeling assumptions.</p>
+</form>
+<div class="decision-result" role="status"><output id="decision-headline">The second copy first costs less at 6 edits.</output><p id="decision-current"></p><table id="decision-sensitivity"><thead><tr><th>Edits</th><th>Retrain VP</th><th>Second copy VP</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+<section class="section" id="presets"><h2>Compare two ways to afford a change</h2>
+<form id="economy-form" novalidate>
+<fieldset class="panel preset-panel"><legend>Load a scenario</legend><div class="controls"><label>Choose a comparison<select id="preset-select"><option value="owned">Modify an owned build</option><option value="recruit">Recruit and prepare a Pokémon</option><option value="two-builds">Preserve separate Singles and Doubles builds</option><option value="credit">Baseline versus capped credit</option></select></label><button type="button" class="secondary" id="load-preset">Load</button><a id="preset-results-link" href="#results" hidden>View result ↓</a></div><p class="note" id="preset-note">Loading replaces both scenarios.</p></fieldset>
+<div class="scenarios"><fieldset class="panel"><legend>A</legend><div class="inputs"><label for="A-initial">Starting VP<input id="A-initial" name="A-initial" type="number" min="0" max="1000000" step="1" required></label>
+<label for="A-income">VP per period<input id="A-income" name="A-income" type="number" min="0" max="1000000" step="1" required></label>
+<label for="A-recruits">New recruits<input id="A-recruits" name="A-recruits" type="number" min="0" max="100" step="1" required></label>
+<label for="A-edits">Training batches<input id="A-edits" name="A-edits" type="number" min="0" max="100" step="1" required></label></div><details class="advanced"><summary>Prices, tickets and equipment</summary><div class="inputs"><label for="A-recruit">VP per recruit<input id="A-recruit" name="A-recruit" type="number" min="0" max="1000000" step="1" required></label>
+<label for="A-training">VP per training batch<input id="A-training" name="A-training" type="number" min="0" max="1000000" step="1" required></label>
+<label for="A-teammateTickets">Teammate Tickets<input id="A-teammateTickets" name="A-teammateTickets" type="number" min="0" max="100" step="1" required></label>
+<label for="A-trainingTickets">Training Tickets<input id="A-trainingTickets" name="A-trainingTickets" type="number" min="0" max="100" step="1" required></label>
+<label for="A-equipment">VP per new item<input id="A-equipment" name="A-equipment" type="number" min="0" max="1000000" step="1" required></label>
+<label for="A-purchases">New items<input id="A-purchases" name="A-purchases" type="number" min="0" max="100" step="1" required></label>
+<label for="A-reused">Reusable items<input id="A-reused" name="A-reused" type="number" min="0" max="100" step="1" required></label>
+<label for="A-credit">One-time credit (VP)<input id="A-credit" name="A-credit" type="number" min="0" max="1000000" step="1" required></label>
+<label for="A-horizon">Timeline periods<input id="A-horizon" name="A-horizon" type="number" min="1" max="365" step="1" required></label></div></details></fieldset>
+<fieldset class="panel"><legend>B</legend><div class="inputs"><label for="B-initial">Starting VP<input id="B-initial" name="B-initial" type="number" min="0" max="1000000" step="1" required></label>
+<label for="B-income">VP per period<input id="B-income" name="B-income" type="number" min="0" max="1000000" step="1" required></label>
+<label for="B-recruits">New recruits<input id="B-recruits" name="B-recruits" type="number" min="0" max="100" step="1" required></label>
+<label for="B-edits">Training batches<input id="B-edits" name="B-edits" type="number" min="0" max="100" step="1" required></label></div><details class="advanced"><summary>Prices, tickets and equipment</summary><div class="inputs"><label for="B-recruit">VP per recruit<input id="B-recruit" name="B-recruit" type="number" min="0" max="1000000" step="1" required></label>
+<label for="B-training">VP per training batch<input id="B-training" name="B-training" type="number" min="0" max="1000000" step="1" required></label>
+<label for="B-teammateTickets">Teammate Tickets<input id="B-teammateTickets" name="B-teammateTickets" type="number" min="0" max="100" step="1" required></label>
+<label for="B-trainingTickets">Training Tickets<input id="B-trainingTickets" name="B-trainingTickets" type="number" min="0" max="100" step="1" required></label>
+<label for="B-equipment">VP per new item<input id="B-equipment" name="B-equipment" type="number" min="0" max="1000000" step="1" required></label>
+<label for="B-purchases">New items<input id="B-purchases" name="B-purchases" type="number" min="0" max="100" step="1" required></label>
+<label for="B-reused">Reusable items<input id="B-reused" name="B-reused" type="number" min="0" max="100" step="1" required></label>
+<label for="B-credit">One-time credit (VP)<input id="B-credit" name="B-credit" type="number" min="0" max="1000000" step="1" required></label>
+<label for="B-horizon">Timeline periods<input id="B-horizon" name="B-horizon" type="number" min="1" max="365" step="1" required></label></div></details></fieldset></div>
+<div class="controls"><label>Period unit<select id="unit"><option value="session">Session</option><option value="day">Day</option></select></label><button type="submit">Compare scenarios</button><button type="button" class="secondary" id="reset">Reset</button><button type="button" class="secondary" id="export" disabled>Download comparison CSV</button></div>
+<p id="errors" class="error" role="alert" hidden></p><p id="status" class="note" role="status"></p></form>
+<noscript><p>Enable JavaScript for the live controls. The downloadable scenario table remains available.</p></noscript>
+</section>
+<section id="results" class="section" aria-labelledby="results-heading" hidden>
+<h2 id="results-heading">Affordability result</h2><p id="comparison"></p><div id="result-strip" class="result-strip"></div>
+<figure class="panel"><h3>Wallet over time</h3><p class="note"><span class="chart-base">Scenario A / Solid</span> &nbsp; <span class="chart-alt">Scenario B / Dashed</span></p><canvas id="chart" class="chart" role="img" aria-label="Remaining VP over time. Values are also in the period ledger."></canvas><figcaption>The spend is deducted in the first affordable period.</figcaption></figure>
+<details><summary>Cost breakdown and balances</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Scenario results"><table class="results-table"><thead><tr><th scope="col">Measure</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody id="summary"></tbody></table></div></details>
+<details><summary>Period ledger</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Period ledger"><table class="ledger-table"><thead><tr><th>Scenario</th><th>Period</th><th>Income</th><th>Spend</th><th>Remaining</th></tr></thead><tbody id="ledger"></tbody></table></div></details></section>
+<section class="section prose"><h2 id="model-heading">Method and observed inputs</h2>
+<p>One eligible ticket covers one corresponding recruit or training batch. A credit is capped by the price of one paid batch. New equipment adds cost. Reused equipment adds zero. A positive shortfall takes ceil(shortfall ÷ income) periods. At zero income, an unaffordable bundle cannot be bought. The model buys each scenario as one bundle even when the real edits happen at different times.</p>
+<p><strong>Examples.</strong> 450 VP with a 560 VP quote takes one session at an assumed 200 VP per session, leaving 90 VP. A usable ticket leaves 450 VP immediately. A hypothetical 150 VP credit leaves 40 VP immediately. At 2,000 VP and 600 per session, a 5,060 VP basket needs six periods; reusing a 2,000 VP item drops it to two.</p>
+<p>The <a href="teardown.html#pc-01">2,500 VP permanent offer</a>, <a href="teardown.html#pc-02">560 VP training quote</a> and <a href="teardown.html#pc-05">2,000 VP shop listings</a> were observed on one account. Ticket use, starting VP, earned VP, repeat count and credit are scenario inputs. This model estimates affordability under constant income. It cannot estimate recruitment odds, actual progression time, revenue or retention.</p>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>Nguyen Dang Khoi</span><a href="index.html#about">About and academic work</a></div></footer>
+</body>
+</html>
